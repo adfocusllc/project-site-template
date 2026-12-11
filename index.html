@@ -1,0 +1,131 @@
+<!doctype html>
+<!--
+  AdFoc.us project site for GitHub Pages (kits/github-pages, README.md beside it).
+  1. Set your project's short name below (the end of adfoc.us/p/<short name>).
+  2. Put this file in a GitHub repository as index.html and switch on Pages in the repository's settings.
+  The page reads your project from AdFoc.us each time it opens: new versions show by themselves, and every download
+  button is your AdFoc.us link. Change the words, colors and layout as you like; keep the download links as they come.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="adfocus-project" content="your-project">
+<meta name="adfocus-site" content="https://adfoc.us">
+<title>Downloads</title>
+<style>
+  :root{--bg:#f5f7fa;--card:#fff;--line:#e5e8ee;--ink:#0d1320;--ink-2:#394355;--muted:#687386;--accent:#2563eb;--on:#fff;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light dark}
+  @media (prefers-color-scheme:dark){:root{--bg:#1b1f26;--card:#1f232b;--line:rgba(255,255,255,.1);--ink:#f2f4f7;--ink-2:#c3c9d3;--muted:#8f97a6}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}
+  main{max-width:880px;margin:0 auto;padding:40px 16px 24px}
+  .head{display:grid;grid-template-columns:112px minmax(0,1fr);gap:24px;align-items:start;margin:0 0 32px}
+  .pic{width:112px;height:112px;border-radius:22px;object-fit:cover;background:var(--card)}
+  .letter{display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on);font:700 44px/1 system-ui,sans-serif}
+  h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.1;letter-spacing:-.02em;overflow-wrap:anywhere}
+  .by{margin:4px 0 0;color:var(--muted)}
+  .by a{color:var(--ink-2);font-weight:600;text-decoration:none}
+  .desc{margin:10px 0 0;color:var(--ink-2);font-size:16.5px;white-space:pre-line;overflow-wrap:anywhere}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+  .get,.chip,.dl{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;text-decoration:none}
+  .get{background:var(--accent);color:var(--on);font-size:16.5px}
+  .chip,.dl{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+  h2{margin:0 0 14px;font-size:22px}
+  section{margin:0 0 36px}
+  ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .ver{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+  .ver b{font-size:16.5px}
+  .facts{display:flex;flex-wrap:wrap;gap:2px 14px;color:var(--muted);font-size:14px}
+  .pill{margin-left:8px;padding:2px 8px;border-radius:99px;background:rgba(202,138,4,.16);color:#8a5a00;font-size:12.5px;font-weight:600}
+  .ver.now .dl{background:var(--accent);color:var(--on);box-shadow:none}
+  .ver .dl{grid-row:1 / 3;grid-column:2}
+  .note{color:var(--muted)}
+  footer{padding:20px 16px 32px;text-align:center;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--muted)}
+  @media (max-width:700px){.head{grid-template-columns:minmax(0,1fr)}.pic{width:80px;height:80px}.acts{display:grid}.ver{grid-template-columns:minmax(0,1fr)}.ver .dl{grid-row:auto;grid-column:auto;margin-top:8px}}
+</style>
+</head>
+<body>
+<main id="site" aria-live="polite">
+  <p class="note" id="loading">Loading the downloads...</p>
+  <noscript><p>The downloads are on <a id="fallback" href="https://adfoc.us/p/your-project">AdFoc.us</a>.</p></noscript>
+</main>
+<footer>Downloads through <a href="https://adfoc.us/">AdFoc.us</a></footer>
+<script>
+(function () {
+  "use strict";
+  var meta = function (n) { var m = document.querySelector('meta[name="' + n + '"]'); return m ? m.getAttribute("content").trim() : ""; };
+  var project = meta("adfocus-project");
+  var site = meta("adfocus-site").replace(/\/+$/, "") || "https://adfoc.us";
+  var root = document.getElementById("site");
+  var siteHost = new URL(site).hostname;
+  // only https addresses; a download only on AdFoc.us itself, so every download goes through your AdFoc.us link
+  var safe = function (u, ours) {
+    try { var x = new URL(u); return x.protocol === "https:" && (!ours || x.hostname === siteHost || x.hostname.slice(-(siteHost.length + 1)) === "." + siteHost) ? x.href : null; } catch (e) { return null; }
+  };
+  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  var link = function (cls, href, text) { var a = el("a", cls, text); a.href = href; a.rel = "nofollow noopener"; return a; };
+  var day = function (iso) { var d = new Date(iso + "T12:00:00Z"); return isNaN(d) ? iso : d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }); };
+  var fail = function (text) { root.textContent = ""; var p = el("p", "note", text + " "); p.appendChild(link("", site + "/p/" + encodeURIComponent(project), "See it on AdFoc.us")); root.appendChild(p); };
+
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(project) || project === "your-project") { fail("Set your project's short name in this page's adfocus-project line."); return; }
+  fetch(site + "/api/v2/sites/" + project, { headers: { accept: "application/json" } })
+    .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then(function (s) {
+      root.textContent = "";
+      if (/^#[0-9a-f]{6}$/.test(s.accent || "")) document.documentElement.style.setProperty("--accent", s.accent);
+      document.title = s.name || document.title;
+      var head = el("header", "head");
+      var pic = s.picture && safe(s.picture, true);
+      if (pic) { var img = el("img", "pic"); img.src = pic; img.alt = ""; img.width = 112; img.height = 112; head.appendChild(img); }
+      else head.appendChild(el("span", "pic letter", (s.name || "?").slice(0, 1).toUpperCase()));
+      var id = el("div");
+      id.appendChild(el("h1", "", s.name));
+      if (s.creator && s.creator.name) {
+        var by = el("p", "by", "by ");
+        var cu = safe(s.creator.url, true);
+        by.appendChild(cu ? link("", cu, s.creator.name) : document.createTextNode(s.creator.name));
+        id.appendChild(by);
+      }
+      if (s.description) id.appendChild(el("p", "desc", s.description));
+      var acts = el("div", "acts");
+      var top = s.download && safe(s.download.url, true);
+      if (top) acts.appendChild(link("get", top, s.download.version ? "Download " + s.download.version : "Download"));
+      var names = { source: "Source code", discord: "Discord", donate: "Donate" };
+      Object.keys(names).forEach(function (k) { var u = s.links && safe(s.links[k], false); if (u) acts.appendChild(link("chip", u, names[k])); });
+      id.appendChild(acts);
+      head.appendChild(id);
+      root.appendChild(head);
+
+      var versions = Array.isArray(s.versions) ? s.versions : [];
+      if (versions.length) {
+        var sec = el("section");
+        sec.appendChild(el("h2", "", "Versions"));
+        var list = el("ul");
+        versions.forEach(function (v) {
+          var href = safe(v.download, true);
+          var li = el("li", href && href === top ? "ver now" : "ver");
+          var name = el("div");
+          name.appendChild(el("b", "", v.name));
+          if (v.channel === "beta" || v.channel === "alpha") name.appendChild(el("span", "pill", v.channel === "beta" ? "Beta" : "Alpha"));
+          li.appendChild(name);
+          var facts = el("div", "facts");
+          var forWhat = [(v.loaders || []).join(", "), (v.game_versions || []).slice(0, 3).join(", ")].filter(Boolean).join(" · ");
+          if (forWhat) facts.appendChild(el("span", "", forWhat));
+          facts.appendChild(el("span", "", day(v.released)));
+          if (v.size) facts.appendChild(el("span", "", v.size));
+          li.appendChild(facts);
+          if (href) li.appendChild(link("dl", href, "Download"));
+          list.appendChild(li);
+        });
+        sec.appendChild(list);
+        root.appendChild(sec);
+      } else root.appendChild(el("p", "note", "No downloads yet. Check back soon."));
+    })
+    .catch(function () { fail("Couldn't load the downloads right now."); });
+})();
+</script>
+</body>
+</html>
